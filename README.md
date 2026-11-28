@@ -19,8 +19,6 @@ Open `index.html` in Chrome or Edge on desktop or Android. Allow microphone acce
 - Similar names (Ramesh vs Rakesh) trigger a one-tap choice
 - 30-second Undo after each entry
 
-## Tech
-Single HTML file. Data stays in the browser's localStorage. No backend, no secrets.
 
 ## Run with Docker
 ```
