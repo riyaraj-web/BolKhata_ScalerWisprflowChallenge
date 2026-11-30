@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolKhata – bolkar likho khata</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>BolKhata <small data-i18n="tagline"></small></h1>
+      <select id="lang" aria-label="Language / भाषा">
+        <option value="hi-IN">हिन्दी</option>
+        <option value="en-IN">English</option>
+        <option value="mr-IN">मराठी</option>
+        <option value="ta-IN">தமிழ்</option>
+      </select>
+    </header>
+
+    <button class="mic" id="mic" aria-label="Microphone">🎤</button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <p class="hint" data-i18n="hint"></p>
+
+    <form id="typed">
+      <input id="txt" aria-label="Type instead of speaking" autocomplete="off">
+      <button class="btn alt" data-i18n="send"></button>
+    </form>
+
+    <div id="card" role="dialog" aria-live="assertive"></div>
+
+    <h2 data-i18n="ledger"></h2>
+    <div id="list"></div>
+  </main>
+
+  <div id="undo">
+    <span id="undotxt"></span>
+    <button id="undobtn" data-i18n="undo"></button>
+  </div>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
