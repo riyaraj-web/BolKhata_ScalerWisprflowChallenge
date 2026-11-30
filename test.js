@@ -27,4 +27,7 @@ assert.strictEqual(p.detectIntent("ramesh ko yaad dilao", names).kind, "remind")
 assert.strictEqual(p.detectIntent("रमेश को याद दिलाओ", names).kind, "remind");
 assert.strictEqual(p.detectIntent("ramesh ne 100 rupaye diye", names).kind, "entry");
 assert.strictEqual(p.levenshtein("ramesh", "rakesh"), 1);
+const full = ["रमेश सिंह"];
+assert.strictEqual(p.detectIntent("रमेश का कितना बाकी है", full).kind, "balance");
+assert.strictEqual(p.detectIntent("रमेश को याद दिलाओ", full).name, "रमेश सिंह");
 console.log("All parser tests passed");

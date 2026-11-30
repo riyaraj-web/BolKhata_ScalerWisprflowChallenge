@@ -179,6 +179,9 @@ function findCustomer(name, knownNames) {
   const lower = name.toLowerCase();
   const exact = knownNames.find((n) => n.toLowerCase() === lower);
   if (exact) return { exact };
+  /* "रमेश" should reach the saved "रमेश सिंह" when only one customer has that first name. */
+  const sameFirst = knownNames.filter((n) => n.toLowerCase().split(" ")[0] === lower);
+  if (sameFirst.length === 1) return { exact: sameFirst[0] };
   const close = knownNames.find(
     (n) => name.length >= 4 && levenshtein(n.toLowerCase(), lower) === 1
   );

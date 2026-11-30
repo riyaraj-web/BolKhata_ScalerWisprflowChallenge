@@ -115,15 +115,24 @@ function levenshtein(a, b) {
   return row[b.length];
 }
 
+/* Finds a saved customer mentioned in the sentence: full name, or just the first name. */
+function findKnownName(text, knownNames) {
+  const full = knownNames.find((n) => text.includes(n.toLowerCase()));
+  if (full) return full;
+  const words = text.split(/\s+/);
+  const byFirst = knownNames.filter((n) => words.includes(n.toLowerCase().split(" ")[0]));
+  return byFirst.length === 1 ? byFirst[0] : undefined;
+}
+
 /* What does the shopkeeper want? remind, list, balance or a new entry. */
 function detectIntent(text, knownNames) {
   if (!text) return { kind: "none" };
-  const known = knownNames.find((n) => text.includes(n.toLowerCase()));
+  const known = findKnownName(text, knownNames);
   if (REMIND_WORDS.test(text) && known) return { kind: "remind", name: known };
   if (LIST_WORDS.test(text) && !/\d/.test(text) && !CREDIT_WORDS.test(text)) {
     return { kind: "list" };
   }
-  const rest = known ? text.replace(known.toLowerCase(), "") : text;
+  const rest = known ? text.replace(known.toLowerCase().split(" ")[0], "") : text;
   if (BALANCE_WORDS.test(text) && known && parseAmount(rest) === null) {
     return { kind: "balance", name: known };
   }
@@ -132,7 +141,7 @@ function detectIntent(text, knownNames) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    normalize, parseAmount, parseName, detectType, detectIntent, levenshtein,
+    normalize, parseAmount, parseName, detectType, detectIntent, findKnownName, levenshtein,
     YES_WORDS, NO_WORDS,
   };
 }
